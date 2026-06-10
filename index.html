@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>🌸 Fairy Healing Garden - Women's Wellness</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; text-shadow: 0 0 20px #ff69b4; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        body {
+            font-family: 'Georgia', system-ui, sans-serif;
+            background: linear-gradient(135deg, #f5e6f3, #ffe6f0, #fff0e6);
+            background-size: 200% 200%;
+            animation: backgroundShift 15s ease infinite;
+            padding: 16px;
+            min-height: 100vh;
+        }
+        
+        @keyframes backgroundShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .app-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: rgba(255, 250, 245, 0.95);
+            border-radius: 56px;
+            box-shadow: 0 20px 40px rgba(156, 39, 78, 0.2);
+            padding: 24px 22px 36px;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c2185b, #ff69b4, #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+        
+        .sub { text-align: center; color: #b86f9e; font-size: 0.7rem; margin-bottom: 20px; }
+        
+        .magical-quote {
+            background: linear-gradient(90deg, #ffdde1, #ee9ca7);
+            border-radius: 60px;
+            padding: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .magical-quote .quote-text { font-size: 1.1rem; font-weight: bold; color: #9b2e5d; margin-top: 8px; }
+        
+        .fairy-blessing {
+            background: rgba(255, 220, 240, 0.7);
+            border-radius: 40px;
+            padding: 14px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px dashed #ff99cc;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 6px;
+            margin: 16px 0 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            background: #fce4ed;
+            border: none;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 10px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            color: #9b2e5d;
+        }
+        
+        .tab-btn.active { background: #e91e63; color: white; }
+        
+        .card {
+            background: white;
+            border-radius: 36px;
+            padding: 20px;
+            margin: 16px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        
+        label { font-weight: 700; color: #ad4570; display: block; margin-bottom: 8px; }
+        
+        select, input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 60px;
+            border: 1.5px solid #f8bfd4;
+            background: #fffafc;
+            margin-bottom: 12px;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #e91e63, #c2185b);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 60px;
+            font-weight: 800;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        
+        .result-box {
+            background: #fff9fb;
+            border-radius: 28px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 8px solid #ff99cc;
+        }
+        
+        .happy-card {
+            background: linear-gradient(135deg, #fff0f5, #ffe4ed);
+            border-radius: 28px;
+            padding: 18px;
+            margin: 12px 0;
+            text-align: center;
+        }
+        
+        .affirmation {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #c2185b;
+            padding: 20px;
+            background: #fff0f5;
+            border-radius: 40px;
+            text-align: center;
+            margin: 15px 0;
+            cursor: pointer;
+        }
+        
+        .hourly-joy { background: #fff7f0; border-left: 6px solid #ffb347; padding: 15px; margin: 10px 0; border-radius: 24px; }
+        .food-healing { background: #e8f5e9; padding: 15px; border-radius: 24px; margin: 10px 0; }
+        .medical-alert { background: #fff0f0; border-left: 6px solid #ff4444; padding: 15px; border-radius: 24px; margin-top: 15px; }
+        .discipline-tracker { background: #e8eaf6; padding: 15px; border-radius: 24px; text-align: center; }
+        
+        footer { font-size: 10px; text-align: center; color: #c97a9e; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h1>🧚‍♀️ Fairy Healing Garden 🌸</h1>
+    <div class="sub">Vedic Wisdom • Japanese Ikigai • Blue Zones • Magical Joy</div>
+
+    <div class="magical-quote" id="quoteBtn">
+        <h3>✨ Fairy Message ✨</h3>
+        <div class="quote-text" id="floatingQuote">"You are a delicate flower, blooming beautifully today."</div>
+    </div>
+
+    <div class="fairy-blessing">
+        <p>🧚‍♀️ <strong>Fairy Blessing:</strong> "May every cell in your body dance with healing light. You are loved, you are safe, you are whole."</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="heal">🌸 Heal Body</button>
+        <button class="tab-btn" data-tab="hourly">⏰ Hourly Joy</button>
+        <button class="tab-btn" data-tab="discipline">💪 Inner Power</button>
+        <button class="tab-btn" data-tab="ikigai">🎯 Ikigai</button>
+        <button class="tab-btn" data-tab="food">🥗 Plant Food</button>
+    </div>
+
+    <!-- TAB 1: HEAL BODY -->
+    <div id="healTab" class="tab-content">
+        <div class="card">
+            <p><strong>🌸 Choose your healing path</strong></p>
+            <select id="womenIssue">
+                <option value="pcos">PCOS / PCOD</option>
+                <option value="irregular">Irregular Periods</option>
+                <option value="pms">Severe PMS</option>
+                <option value="hormonal_acne">Hormonal Acne</option>
+                <option value="menopause">Menopause</option>
+                <option value="fibroids">Uterine Fibroids</option>
+                <option value="endo">Endometriosis</option>
+                <option value="thyroid">Thyroid</option>
+                <option value="fertility">Fertility</option>
+                <option value="postpartum">Postpartum</option>
+                <option value="hair_loss">Hair Loss</option>
+                <option value="weight_gain">Weight Gain</option>
+                <option value="migraine">Migraines</option>
+                <option value="anxiety">Anxiety</option>
+                <option value="depression">Depression</option>
+            </select>
+            <select id="lifeStage">
+                <option value="teen">Teen (13-19)</option>
+                <option value="repro">Reproductive (20-40)</option>
+                <option value="peri">Perimenopause (40-50)</option>
+                <option value="post">Menopause (50+)</option>
+            </select>
+            <button id="healBtn">🌟 Receive Healing 🌟</button>
+            <div id="healResult" class="result-box" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- TAB 2: HOURLY JOY -->
+    <div id="hourlyTab" class="tab-content" style="display:none;">
+        <div class="card">
+            <select id="hourlyFeeling">
+                <option value="morning">Morning - Need Energy</option>
+                <option value="midmorning">Mid-morning - Stressed</option>
+                <option value="lunch">Lunch - Tired</option>
+                <option value="afternoon">Afternoon - Slump</option>
+                <option value="evening">Evening - Overwhelmed</option>
+                <option value="night">Night - Can't Sleep</option>
+            </select>
+            <button id="hourlyBtn">🧚‍♀️ Send Fairy Joy</button>
+            <div id="hourlyResult" class="result-box" style="display:none;"></div>
+        </div>
+        <div class="affirmation" id="dailyAffirmation">🌸 "I am a flower. I am blooming. I am healing." 🌸</div>
+    </div>
+
+    <!-- TAB 3: INNER POWER -->
+    <div id="disciplineTab" class="tab-content" style="display:none;">
+        <div class="card">
+            <button id="motivationBtn">💖 Inner Power</button>
+            <div id="motivationResult" class="result-box" style="display:none;"></div>
+        </div>
+        <div class="discipline-tracker">
+            <h3>✨ Today's Challenge ✨</h3>
+            <p id="disciplineChallenge">Drink water and smile at yourself</p>
+            <button id="completeChallengeBtn" style="background:#9c27b0;">✅ I Did It</button>
+        </div>
+    </div>
+
+    <!-- TAB 4: IKIGAI -->
+    <div id="ikigaiTab" class="tab-content" style="display:none;">
+        <div class="card">
+            <button id="ikigaiBtn">🌸 Reveal My Ikigai</button>
+            <div id="ikigaiResult" class="result-box" style="display:none;"></div>
+        </div>
+        <div class="happy-card">
+            <p><strong>🏝️ Blue Zone Wisdom</strong><br>Where people live to 100+ happy:</p>
+            <p>🌿 Eat until 80% full • 🌿 Move naturally • 🌿 Have purpose • 🌿 Family first</p>
+        </div>
+    </div>
+
+    <!-- TAB 5: PLANT FOOD -->
+    <div id="foodTab" class="tab-content" style="display:none;">
+        <div class="card">
+            <select id="foodNeed">
+                <option value="period">Regulate Periods/PCOS</option>
+                <option value="acne">Clear Acne</option>
+                <option value="cravings">Stop Cravings</option>
+                <option value="energy">Boost Energy</option>
+                <option value="sleep">Deep Sleep</option>
+                <option value="mood">Lift Mood</option>
+                <option value="hormones">Balance Hormones</option>
+            </select>
+            <button id="foodBtn">🌿 Village Wisdom</button>
+            <div id="foodResult" class="result-box" style="display:none;"></div>
+        </div>
+    </div>
+    
+    <footer>🌸 Vedas • Ikigai • Blue Zones • Your Fairy Guardians 🌸</footer>
+</div>
+
+<script>
+    // Healing Database with Physician Alerts
+    const healingData = {
+        pcos: { title:"PCOS Reversal", food:"Fenugreek water + Spearmint tea + Flaxseeds + Cinnamon", exercise:"Morning walk + Surya Namaskar", mood:"My cycles are returning", timeline:"3-6 months", physician:"See doctor: no period for 3+ months, severe pelvic pain" },
+        irregular: { title:"Irregular Periods", food:"Sesame seeds, beets, dates, warm dal", exercise:"Butterfly pose 10 min", mood:"My body knows rhythm", timeline:"2-3 months", physician:"See doctor: no period for 6 months, heavy bleeding" },
+        pms: { title:"PMS Relief", food:"Sweet potatoes, bananas, pumpkin seeds, chamomile", exercise:"Meditation + gentle yoga", mood:"Hormones are messengers", timeline:"Next cycle better", physician:"See doctor: suicidal thoughts, severe depression" },
+        hormonal_acne: { title:"Hormonal Acne", food:"Neem leaves, coriander juice, turmeric mask", exercise:"Face yoga + sunlight", mood:"My skin is clearing", timeline:"2 months", physician:"See dermatologist: cystic acne with scarring" },
+        menopause: { title:"Menopause Care", food:"Soy, flaxseeds, dates, sesame seeds", exercise:"Cooling breathing + walking", mood:"I enter wisdom", timeline:"2-4 weeks", physician:"See doctor: heavy bleeding after menopause" },
+        fibroids: { title:"Fibroids", food:"Broccoli, cabbage, green tea, flaxseeds", exercise:"Gentle walking", mood:"My uterus heals", timeline:"6-12 months", physician:"See doctor: severe bleeding causing anemia" },
+        endo: { title:"Endometriosis", food:"Turmeric, ginger, walnuts, flaxseeds", exercise:"Gentle yoga", mood:"My strength is greater", timeline:"3-6 months", physician:"See doctor: unbearable pain, infertility" },
+        thyroid: { title:"Thyroid", food:"Seaweed, brazil nuts, ashwagandha", exercise:"Morning walks", mood:"My metabolism wakes", timeline:"6-8 weeks", physician:"See doctor: TSH blood test every 3-6 months" },
+        fertility: { title:"Fertility", food:"Avocado, walnuts, spinach, almonds", exercise:"Fertility yoga", mood:"I trust my body", timeline:"3-6 months", physician:"See specialist: trying >1 year (under 35)" },
+        postpartum: { title:"Postpartum", food:"Warm soups, dates, nuts", exercise:"Gentle walks", mood:"Rest is medicine", timeline:"6-12 months", physician:"See doctor: severe depression, harming thoughts" },
+        hair_loss: { title:"Hair Loss", food:"Amla, pumpkin seeds, spinach, lentils", exercise:"Scalp massage", mood:"My hair grows back", timeline:"3-6 months", physician:"See dermatologist: sudden patchy loss" },
+        weight_gain: { title:"Weight Gain", food:"Lentils, vegetables, chia seeds", exercise:"Strength training + walking", mood:"I am becoming lighter", timeline:"1-2 lbs/week", physician:"See doctor: rapid unexplained gain" },
+        migraine: { title:"Migraines", food:"Pumpkin seeds, spinach, dark chocolate", exercise:"Neck stretches + breathing", mood:"This will pass", timeline:"Next cycle better", physician:"See doctor: migraines with aura, sudden severe" },
+        anxiety: { title:"Anxiety", food:"Ashwagandha, chamomile, warm milk", exercise:"Pranayama + walking", mood:"I am safe", timeline:"2-4 weeks", physician:"See doctor: panic attacks, unable to function" },
+        depression: { title:"Depression", food:"Saffron, dark chocolate, walnuts", exercise:"Sunlight + walking", mood:"Joy will return", timeline:"4-8 weeks", physician:"URGENT: suicidal thoughts, seek help immediately" }
+    };
+    
+    const hourlyJoy = {
+        morning: { title:"Morning Fairy", action:"Close eyes. Imagine golden light. Say: 'I am waking to a new beginning.'", food:"Warm water + lemon + 3 almonds", fairy:"'You are a sunrise. Every day you are reborn.'" },
+        midmorning: { title:"Mid-Morning Magic", action:"Stand up. Stretch arms wide. Breathe 5 times.", food:"Spearmint tea or coconut water", fairy:"'Your stress is melting like morning dew.'" },
+        lunch: { title:"Lunch Gratitude", action:"Say thank you to earth, sun, your body.", food:"Half veggies, quarter protein, quarter grains", fairy:"'Every bite is medicine.'" },
+        afternoon: { title:"Afternoon Rescue", action:"Dance 60 seconds. Shake your body.", food:"Apple + peanut butter", fairy:"'This slump is temporary.'" },
+        evening: { title:"Evening Wind-Down", action:"Light a candle. Take 5 deep breaths.", food:"Light soup dinner", fairy:"'You did enough today. Rest is sacred.'" },
+        night: { title:"Night Blessing", action:"Write 3 gratitudes. Massage feet with oil.", food:"Warm almond milk + nutmeg", fairy:"'While you sleep, your body repairs. Goodnight, beautiful.'" }
+    };
+    
+    const magicalQuotes = [
+        "🌸 'You are not broken. You are becoming.'",
+        "🧚‍♀️ 'Like a lotus, you grow through mud and bloom untouched.'",
+        "✨ 'The universe bends toward your healing.'",
+        "🌙 'Your hormones are messengers asking for love.'",
+        "💫 'Every woman who heals herself heals generations.'",
+        "🦋 'You are a delicate flower. Flowers bend but never break.'"
+    ];
+    
+    const ikigaiMessages = [
+        "🎯 'Your Ikigai is small joy: morning tea, watering a plant, calling a friend.'",
+        "🏝️ 'Okinawa secret: Have a reason to wake up. Today, nourish yourself.'",
+        "🌿 'Village wisdom: Eat until 80% full. Move naturally. Belong. Have purpose.'",
+        "✨ 'Purpose is built 5 minutes at a time. Give yourself 5 minutes of joy today.'"
+    ];
+    
+    const motivationQuotes = [
+        "🔥 'You didn't come this far to only come this far.'",
+        "💪 'Discipline is love for your future self.'",
+        "🌸 'Your body has carried you through every storm. Thank her.'",
+        "✨ 'Small daily habits create massive transformation.'",
+        "🌙 'Rest is productive. You are allowed to pause.'"
+    ];
+    
+    const challenges = [
+        "🌅 Drink water before checking phone",
+        "🚶‍♀️ Walk 5000 steps today",
+        "🍽️ One meal without any screen",
+        "😊 Smile at yourself in mirror",
+        "📝 Write one thing you love about your body",
+        "🧘 Breathe deeply for 2 minutes"
+    ];
+    
+    const plantHealing = {
+        period: "🌿 Fenugreek water + Flaxseeds + Spearmint tea - Lowers testosterone 40%",
+        acne: "🍃 Neem leaves + Turmeric mask - Village secret for clear skin",
+        cravings: "🍌 Date + peanut butter OR cinnamon water - Kills cravings 15 min",
+        energy: "⚡ 5 soaked almonds + Banana + Coconut water - All-day energy",
+        sleep: "🌙 Warm almond milk + Nutmeg + Honey - Grandmother's remedy",
+        mood: "🍫 Dark chocolate + Saffron in milk - Nature's antidepressant",
+        hormones: "🌸 Shatavari + Ashwagandha + Triphala - Complete hormonal adaptogen"
+    };
+    
+    // Event Listeners
+    document.getElementById('healBtn').onclick = () => {
+        let issue = document.getElementById('womenIssue').value;
+        let stage = document.getElementById('lifeStage').value;
+        let d = healingData[issue];
+        let stageMsg = stage === 'teen' ? "🌱 Teen: Complete reversal possible in 3-6 months" :
+                       stage === 'peri' ? "🌙 Perimenopause: Cooling foods + stress reduction" :
+                       stage === 'post' ? "✨ Post-menopause: Bone health + phytoestrogens" :
+                       "🌸 Reproductive age: Consistency = healing";
+        
+        document.getElementById('healResult').innerHTML = `
+            <div class="happy-card">
+                <strong>🌸 ${d.title}</strong><br><br>
+                🥗 ${d.food}<br><br>
+                🧘 ${d.exercise}<br><br>
+                💭 ${d.mood}<br><br>
+                ⏳ ${d.timeline}<br><br>
+                ${stageMsg}<br><br>
+                <div class="medical-alert">⚠️ ${d.physician}</div>
+                <hr>
+                🧚‍♀️ <em>"Every cell in your body is listening to your thoughts. Think healing. You are loved."</em>
+            </div>
+        `;
+        document.getElementById('healResult').style.display = 'block';
+    };
+    
+    document.getElementById('hourlyBtn').onclick = () => {
+        let feel = document.getElementById('hourlyFeeling').value;
+        let j = hourlyJoy[feel];
+        document.getElementById('hourlyResult').innerHTML = `
+            <div class="hourly-joy">
+                <strong>${j.title}</strong><br><br>
+                ✨ ${j.action}<br><br>
+                🥗 ${j.food}<br><br>
+                🧚‍♀️ ${j.fairy}
+            </div>
+        `;
+        document.getElementById('hourlyResult').style.display = 'block';
+    };
+    
+    document.getElementById('motivationBtn').onclick = () => {
+        let m = motivationQuotes[Math.floor(Math.random() * motivationQuotes.length)];
+        document.getElementById('motivationResult').innerHTML = `<div class="happy-card">💖 ${m}<br><br>Do one small thing for future you right now.</div>`;
+        document.getElementById('motivationResult').style.display = 'block';
+        document.getElementById('disciplineChallenge').innerHTML = challenges[Math.floor(Math.random() * challenges.length)];
+    };
+    
+    document.getElementById('completeChallengeBtn').onclick = () => {
+        alert("🎉 YES! You are becoming the most powerful version of yourself! Take 3 deep breaths and say 'I am proud of me.'");
+    };
+    
+    document.getElementById('ikigaiBtn').onclick = () => {
+        let i = ikigaiMessages[Math.floor(Math.random() * ikigaiMessages.length)];
+        document.getElementById('ikigaiResult').innerHTML = `<div class="happy-card">🎯 ${i}<br><br>Do one tiny thing with full presence today.</div>`;
+        document.getElementById('ikigaiResult').style.display = 'block';
+    };
+    
+    document.getElementById('foodBtn').onclick = () => {
+        let need = document.getElementById('foodNeed').value;
+        let f = plantHealing[need];
+        document.getElementById('foodResult').innerHTML = `<div class="food-healing">🌾 ${f}<br><br>Available in your kitchen! Nature provides everything.</div>`;
+        document.getElementById('foodResult').style.display = 'block';
+    };
+    
+    // Quote Rotator
+    let quoteIndex = 0;
+    document.getElementById('quoteBtn').onclick = () => {
+        quoteIndex = (quoteIndex + 1) % magicalQuotes.length;
+        document.getElementById('floatingQuote').innerHTML = magicalQuotes[quoteIndex];
+    };
+    
+    // Affirmation Click
+    document.getElementById('dailyAffirmation').onclick = () => {
+        const affs = ["I am enough", "My body heals daily", "I choose joy", "I am loved", "I am becoming whole"];
+        let randomAff = affs[Math.floor(Math.random() * affs.length)];
+        document.getElementById('dailyAffirmation').innerHTML = `🌸 "${randomAff}" 🌸`;
+    };
+    
+    // Tab Switching
+    const tabs = document.querySelectorAll('.tab-btn');
+    const tabsContent = ['healTab', 'hourlyTab', 'disciplineTab', 'ikigaiTab', 'foodTab'];
+    tabs.forEach((btn, idx) => {
+        btn.onclick = () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            tabsContent.forEach((c, i) => document.getElementById(c).style.display = i === idx ? 'block' : 'none');
+        };
+    });
+</script>
+</body>
+</html>
